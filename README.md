@@ -2,11 +2,15 @@
 
 Set up any mouse on Windows: test its buttons, change pointer and scroll settings, and (for supported mice) change the buttons, DPI and lighting stored inside the mouse. Set it up once and close the app: nothing runs in the background, and your settings keep working.
 
+[![Release](https://img.shields.io/github/v/release/R-Dilipkumar/universal-mouse-config?label=release)](https://github.com/R-Dilipkumar/universal-mouse-config/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 
-> **Work in progress, not released yet.** Everything below "Works with any mouse" and "Inside the mouse" is built. See [Planned](#planned) for what's next.
+> **Early release (v0.1.0).** Everything under "Works with any mouse" and "Inside the mouse" is built. Lighting saves to a real mouse are tested; button and DPI saves are not yet. See [Planned](#planned) for what's next.
+
+## Download
+**[Download MouseConfig.exe](https://github.com/R-Dilipkumar/universal-mouse-config/releases/latest/download/MouseConfig.exe)** (Windows 10/11, 64-bit). One file, nothing to install, no .NET needed: download it and double-click. Windows SmartScreen may warn because the file isn't signed: click **More info**, then **Run anyway**. All releases: [Releases](https://github.com/R-Dilipkumar/universal-mouse-config/releases).
 
 ## Works with any mouse
 - **Finds every mouse** on its own (USB, dongle, Bluetooth), live as you plug in or remove one. Touchpads are hidden.
@@ -29,7 +33,6 @@ For Redgear / Sunplus `1BCF:08A0` mice. More makers can be added as plugins; see
 ## Planned
 - More hardware plugins, starting with Logitech (HID++), only from documented protocols and tested on a real mouse. Lighting for many brands through OpenRGB is an option.
 - Export/import of settings.
-- Release: a single .exe download.
 
 ## Good to know
 - Nothing runs in the background: closing the window quits the app. Settings saved in the mouse and Windows' own settings keep working after that.
@@ -53,6 +56,12 @@ Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Wi
 dotnet build MouseConfig.slnx
 dotnet test --solution MouseConfig.slnx
 dotnet run --project src/MouseConfig.App
+```
+
+To build the single .exe yourself:
+
+```bash
+dotnet publish src/MouseConfig.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
 ## Credits
